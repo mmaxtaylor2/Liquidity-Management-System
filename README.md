@@ -6,6 +6,13 @@ A treasury operations tool that combines daily cash positioning, a 13-week cash 
 https://liquidity-management-system-fauqwkgtnvpp93clyliegh.streamlit.app
 ---
 
+## Results at a Glance
+
+![13-week cash forecast](assets/cash_forecast_13wk.svg)
+
+- Weekly outflows run ahead of inflows by about $40–55K, taking projected cash from **$3.05M to $2.47M** over 13 weeks
+- Cash stays well above the **$500K operating minimum**, so the auto-draw logic never taps the revolver in the base case
+
 ## Key Features
 - Daily bank balance ingestion and cash position overview
 - 13-week rolling liquidity forecast with inflow/outflow schedules
