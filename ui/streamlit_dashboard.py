@@ -13,6 +13,7 @@ if str(ROOT_DIR) not in sys.path:
 from models.forecast_engine import run_13_week_forecast
 from models.draw_logic import adjust_for_liquidity
 from models.alerts import liquidity_alerts
+from models.fx import to_usd
 
 # ====================================================================
 # PAGE CONFIG
@@ -25,9 +26,9 @@ st.write("---")
 # ====================================================================
 # LOAD DATA
 # ====================================================================
-bank_df = pd.read_csv(str(ROOT_DIR / "data/bank_balances.csv"))
+bank_df = to_usd(pd.read_csv(str(ROOT_DIR / "data/bank_balances.csv")), ROOT_DIR / "data/fx_rates.csv")
 forecast_df = pd.read_csv(str(ROOT_DIR / "data/forecast_inputs.csv"))
-opening_cash = bank_df["balance"].sum()
+opening_cash = bank_df["balance_usd"].sum()  # EUR converted to USD first
 
 # ====================================================================
 # SCENARIO SELECTOR
@@ -92,7 +93,7 @@ st.line_chart(chart_df)
 
 st.write("---")
 st.subheader("Bank Balance Distribution")
-st.bar_chart(bank_df.set_index("bank")["balance"])
+st.bar_chart(bank_df.set_index("bank")["balance_usd"])
 
 # ====================================================================
 # ALERTS

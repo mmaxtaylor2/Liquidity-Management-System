@@ -10,7 +10,7 @@ https://liquidity-management-system-fauqwkgtnvpp93clyliegh.streamlit.app
 
 ![13-week cash forecast](assets/cash_forecast_13wk.svg)
 
-- Weekly outflows run ahead of inflows by about $40–55K, taking projected cash from **$3.05M to $2.47M** over 13 weeks
+- Weekly outflows run ahead of inflows by about $40–55K, taking projected cash from **$3.07M to $2.49M** over 13 weeks (the EUR account is converted to USD at 1.08)
 - Cash stays well above the **$500K operating minimum**, so the auto-draw logic never taps the revolver in the base case
 
 ## Key Features

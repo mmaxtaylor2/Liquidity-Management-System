@@ -3,17 +3,18 @@ import pandas as pd
 from models.forecast_engine import run_13_week_forecast
 from models.draw_logic import adjust_for_liquidity
 from models.alerts import liquidity_alerts
+from models.fx import to_usd
 
 def main():
 
     # --------------------------------------------------
     # LOAD DATA
     # --------------------------------------------------
-    bank_df = pd.read_csv("data/bank_balances.csv")
+    bank_df = to_usd(pd.read_csv("data/bank_balances.csv"), "data/fx_rates.csv")
     forecast_df = pd.read_csv("data/forecast_inputs.csv")
 
     # Opening cash = total across all banks
-    opening_cash = bank_df["balance"].sum()
+    opening_cash = bank_df["balance_usd"].sum()  # EUR converted to USD first
 
     # --------------------------------------------------
     # RUN BASE FORECAST + LIQUIDITY ADJUSTMENTS
